@@ -36,7 +36,7 @@ public class CardTrick {
         System.out.println();
         
         //insert code to ask the user for Card value and suit, create their card
-        Card userCard = new Card();
+        /*Card userCard = new Card();
         System.out.print("Enter Card Value from 1 - 13:  ");
         int userValue = scanner.nextInt();
         scanner.nextLine();
@@ -48,13 +48,22 @@ public class CardTrick {
         userCard.setSuit(Card.SUITS[userSuitIndex]);
         
         System.out.print(userCard.getSuit() + " " + userCard.getValue()); //print userCard
-        System.out.println();
+        System.out.println();*/
+
+        // add one luckcard hard code 2,clubs
+        Card luckyCard = new Card();
+        int userValue = 2;
+        int userSuitIndex = 3;
+        
+        luckyCard.setValue(userValue);
+        luckyCard.setSuit(Card.SUITS[userSuitIndex]);
+        System.out.print(luckyCard.getSuit() + " " + luckyCard.getValue());
 
         // and search magicHand here
         boolean isSameCard = false;
         for (int i = 0; i < 7; i++) {
-            if (magicHand[i].getValue() == userCard.getValue() && 
-                magicHand[i].getSuit().equalsIgnoreCase(userCard.getSuit())) {
+            if (magicHand[i].getValue() == luckyCard.getValue() && 
+                magicHand[i].getSuit().equalsIgnoreCase(luckyCard.getSuit())) {
                 isSameCard = true;
                 break;
             }
@@ -69,7 +78,7 @@ public class CardTrick {
         
         scanner.close();
         
-        // add one luckcard hard code 2,clubs
+        
     }
     
 }
